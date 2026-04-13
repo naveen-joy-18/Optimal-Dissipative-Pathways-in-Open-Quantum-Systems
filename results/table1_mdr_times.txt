@@ -1,6 +1,0 @@
-Table 1: MDR inequality for different evolution times
-       T     E_natural     E_optimal   Reduction  Holds
-----------------------------------------------------------
-    26.7     -0.985510     -1.366084    -38.617%  YES
-    40.0     -1.001285     -2.355614   -135.259%  YES
-    53.3     -1.003423     -3.277365   -226.619%  YES
