@@ -165,10 +165,9 @@ def mdr_grape(rho_init, rho_target, T, N, u_max, f_min,
         history["E_diss"].append(E_diss)
         history["fidelity"].append(F)
 
-        # ── Backward pass (costate) ───────────────────────────────
+        # ── Backward pass (costate), Gradient & update ───────────────────────────────
         lam = -lambda_fid * rho_target.copy()
-        costates = [None]*(N+1)
-        costates[N] = lam.copy()
+        grad = np.zeros(N)
 
         for j in range(N-1, -1, -1):
             H   = H0 + u[j]*Hc
@@ -183,12 +182,8 @@ def mdr_grape(rho_init, rho_target, T, N, u_max, f_min,
                          for L in Ls)
             dlam = (-1j*commutator(H, lam) + D_adj + D_grad)
             lam  = lam - dt*dlam          # simple Euler for costate
-            costates[j] = lam.copy()
 
-        # ── Gradient & update ─────────────────────────────────────
-        grad = np.zeros(N)
-        for j in range(N):
-            grad[j] = (np.real(np.trace(costates[j] @ commutator(-1j*Hc, traj[j])))
+            grad[j] = (np.real(np.trace(lam @ commutator(-1j*Hc, traj[j])))
                        + 2*lambda_ctrl*u[j])
 
         u = u - lr * grad
